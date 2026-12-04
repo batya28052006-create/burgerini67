@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Burgerini 67 — кликер с комбо, критами, скинами и престижем. Кликай по бургеру, покупай улучшения, собирай империю! Играй бесплатно с телефона и ПК.">
+  <meta name="keywords" content="бургер кликер, burgerini, кликер, idle game, burger clicker, бургер игра, симулятор бургера, комбо кликер, prestige game">
+  <meta name="author" content="Burgerini 67">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Burgerini 67 — Бургер Кликер">
+  <meta property="og:description" content="Кликай по бургеру, собирай комбо, открывай скины и добивайся престижа! Бесплатный кликер с оффлайн-доходом.">
+  <meta property="og:type" content="game">
+  <meta property="og:image" content="../images/logo.png">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Burgerini 67 — Бургер Кликер | Комбо, Скины, Престиж</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="particleCanvas"></canvas>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="bg"></div>
+  <div class="stars"></div>
+  <div class="glow-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <div class="floating-burgers">
+    <div class="fb fb1">🍔</div>
+    <div class="fb fb2">🍟</div>
+    <div class="fb fb3">🥤</div>
+    <div class="fb fb4">🍔</div>
+    <div class="fb fb5">🧀</div>
+    <div class="fb fb6">🍅</div>
+  </div>
+
+  <div class="menu">
+    <div class="logo-wrap">
+      <img src="../images/logo.png" class="logo" alt="Burgerini 67" draggable="false">
+      <div class="logo-shine"></div>
+    </div>
+
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <span id="tipText">Собирай комбо — кликай быстрее!</span>
+    </div>
+
+    <button id="play" class="btn-play">
+      <span class="play-icon">▶</span>
+      <span>ИГРАТЬ</span>
+      <div class="btn-glow"></div>
+    </button>
+
+    <button id="continue" class="btn-continue">
+      <span class="save-icon">💾</span>
+      <span>ПРОДОЛЖИТЬ</span>
+      <div class="btn-glow"></div>
+    </button>
+
+    <div class="bottom-row">
+      <button id="btnSettings" class="btn-bottom btn-orange">
+        <div class="btn-icon">⚙</div>
+        <div class="btn-label">НАСТРОЙКИ</div>
+        <div class="btn-bg-glow"></div>
+      </button>
+
+      <button id="btnAchievements" class="btn-bottom btn-purple">
+        <div class="btn-icon">🏆</div>
+        <div class="btn-label">ДОСТИЖЕНИЯ</div>
+        <div class="btn-bg-glow"></div>
+      </button>
+
+      <button id="btnShop" class="btn-bottom btn-red">
+        <div class="btn-icon">🏪</div>
+        <div class="btn-label">МАГАЗИН</div>
+        <div class="btn-bg-glow"></div>
+      </button>
+    </div>
+
+    <div class="version">★ VERSION 1.0 ULTRA ★</div>
+  </div>
+
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-box">
+      <div class="modal-title">⚙ Настройки</div>
+      <button id="btnSound" class="modal-item">
+        <span class="modal-item-icon">🔊</span>
+        <span>Звуки: <strong id="soundStatus">ВКЛ</strong></span>
+      </button>
+      <button id="btnMusic" class="modal-item">
+        <span class="modal-item-icon">🎵</span>
+        <span>Музыка: <strong id="musicStatus">ВКЛ</strong></span>
+      </button>
+      <button id="btnReset" class="modal-item danger">
+        <span class="modal-item-icon">🗑</span>
+        <span>Сбросить прогресс</span>
+      </button>
+      <button id="btnCloseSettings" class="modal-close">Закрыть</button>
+    </div>
+  </div>
+
+  <div id="resetModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-box">
+      <div class="modal-title">⚠️ Удалить прогресс?</div>
+      <div class="modal-text">Весь прогресс будет удалён безвозвратно!</div>
+      <div class="modal-btns">
+        <button id="btnResetYes" class="modal-btn red">Да, удалить</button>
+        <button id="btnResetNo" class="modal-btn green">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loadingScreen" class="loading-screen hidden">
+    <div class="loading-burger">🍔</div>
+    <div class="loading-bar">
+      <div class="loading-fill"></div>
+      <div class="loading-shine"></div>
+    </div>
+    <div class="loading-text">Загрузка<span class="loading-dots"></span></div>
+    <div class="loading-percent">0%</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

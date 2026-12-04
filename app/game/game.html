@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Burgerini 67</title>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div id="background"></div>
+
+<header id="topBar">
+    <div class="playerCard" id="playerCard" title="Нажми для скинов">
+        <img src="../images/logo.png" class="playerAvatar">
+        <div class="playerInfo">
+            <div class="playerName">Burgerini <span>67</span></div>
+            <div class="levelText">Ур. <span id="playerLevelNum">1</span> · Престиж <span id="prestigeNum">x1</span></div>
+            <div class="xpBar"><div id="xpFill"></div></div>
+            <div class="xpNumbers"><span id="xpNow">0</span> / <span id="xpNeed">100</span> XP</div>
+        </div>
+    </div>
+
+    <div class="currencyBlock">
+        <div class="currency moneyBox" id="coinTarget">
+            <div class="currencyIcon"><img src="../images/coin.webp" alt="Coin"></div>
+            <div class="currencyInfo">
+                <span id="money">0</span>
+                <small>+<span id="income">0</span>/сек · клик <span id="clickPower">1</span></small>
+            </div>
+            <button class="plusBtn" data-currency="money">+</button>
+        </div>
+        <div class="currency gemBox">
+            <div class="currencyIcon"><img src="../images/diamond.webp" alt="Gem"></div>
+            <div class="currencyInfo"><span id="gems">0</span></div>
+            <button class="plusBtn" data-currency="gems">+</button>
+        </div>
+    </div>
+
+    <div class="topButtons">
+        <button id="frenzyBtn" class="topBtn frenzyBtn" title="Форсаж">🔥</button>
+        <button id="tasksBtn" class="topBtn" title="Задания">📋</button>
+        <button id="settingsBtn" class="topBtn"><img src="../images/settings.webp" class="topIcon"></button>
+    </div>
+</header>
+
+<aside id="boostPanel">
+    <div class="boostTitle">БУСТЕРЫ</div>
+    <button class="boostCard" data-boost="0">
+        <div class="boostIcon"><img src="../images/autoclick.webp" alt="Автоклик"></div>
+        <div class="boostInfo"><div class="boostName">Автоклик</div><div class="boostDesc">+1 клик/сек</div></div>
+        <div class="boostBuy"><span class="boostPrice">💎12</span></div>
+    </button>
+    <button class="boostCard" data-boost="1">
+        <div class="boostIcon"><img src="../images/coins.webp" alt="Монеты"></div>
+        <div class="boostInfo"><div class="boostName">Монеты</div><div class="boostDesc">x2 доход</div></div>
+        <div class="boostBuy"><span class="boostPrice">💎7</span></div>
+    </button>
+    <button class="boostCard" data-boost="2">
+        <div class="boostIcon"><img src="../images/offline.webp" alt="Оффлайн"></div>
+        <div class="boostInfo"><div class="boostName">Оффлайн</div><div class="boostDesc">x2 оффлайн</div></div>
+        <div class="boostBuy"><span class="boostPrice">💎5</span></div>
+    </button>
+</aside>
+
+<div id="eventBanner" class="hidden"></div>
+
+<main>
+    <section id="clickSection">
+        <div id="neonBurger">BURGER</div>
+        <div id="neonTasty">TASTY!<span>🍔</span></div>
+        <div class="lamp lamp1"></div><div class="lamp lamp2"></div>
+        <div class="lamp lamp3"></div><div class="lamp lamp4"></div>
+        <div class="lightBeam beam1"></div><div class="lightBeam beam2"></div>
+
+        <div id="burgerWrap">
+            <div id="burgerGlow"></div>
+            <div class="spark s1"></div><div class="spark s2"></div><div class="spark s3"></div>
+            <div class="spark s4"></div><div class="spark s5"></div><div class="spark s6"></div>
+            <img id="burger" src="../images/burger.png" draggable="false" alt="Burgerini">
+            <div id="clickFlash"></div>
+            <div id="clickEffects"></div>
+        </div>
+
+        <div id="comboDisplay"></div>
+        <div id="floatingTexts"></div>
+    </section>
+
+    <aside id="shop">
+        <div class="shopHeader"><span class="shopCart">🛒</span><span class="shopTitle">МАГАЗИН</span></div>
+        <div id="shopContainer">
+            <button id="upgrade1" class="shopItem">
+                <img src="../images/finger.webp" class="shopIcon">
+                <div class="shopCenter"><div class="shopName">Палец</div><div class="shopBonus">+1 к клику</div><div class="shopLevel">Ур. <span id="lvl1">0</span></div></div>
+                <div class="shopRight"><div class="shopPrice"><span id="cost1">25</span>🪙</div></div>
+            </button>
+            <button id="upgrade2" class="shopItem">
+                <img src="../images/cook.webp" class="shopIcon">
+                <div class="shopCenter"><div class="shopName">Повар</div><div class="shopBonus">+1/сек</div><div class="shopLevel">Ур. <span id="lvl2">0</span></div></div>
+                <div class="shopRight"><div class="shopPrice"><span id="cost2">100</span>🪙</div></div>
+            </button>
+            <button id="upgrade3" class="shopItem">
+                <img src="../images/cafe.webp" class="shopIcon">
+                <div class="shopCenter"><div class="shopName">Кафе</div><div class="shopBonus">+5/сек</div><div class="shopLevel">Ур. <span id="lvl3">0</span></div></div>
+                <div class="shopRight"><div class="shopPrice"><span id="cost3">500</span>🪙</div></div>
+            </button>
+            <button id="upgrade4" class="shopItem">
+                <img src="../images/truck.webp" class="shopIcon">
+                <div class="shopCenter"><div class="shopName">Фудтрак</div><div class="shopBonus">+20/сек</div><div class="shopLevel">Ур. <span id="lvl4">0</span></div></div>
+                <div class="shopRight"><div class="shopPrice"><span id="cost4">2K</span>🪙</div></div>
+            </button>
+            <button id="upgrade5" class="shopItem">
+                <img src="../images/restaurant.webp" class="shopIcon">
+                <div class="shopCenter"><div class="shopName">Ресторан</div><div class="shopBonus">+100/сек</div><div class="shopLevel">Ур. <span id="lvl5">0</span></div></div>
+                <div class="shopRight"><div class="shopPrice"><span id="cost5">10K</span>🪙</div></div>
+            </button>
+            <button id="upgrade6" class="shopItem">
+                <img src="../images/factory.webp" class="shopIcon">
+                <div class="shopCenter"><div class="shopName">Фабрика</div><div class="shopBonus">+500/сек</div><div class="shopLevel">Ур. <span id="lvl6">0</span></div></div>
+                <div class="shopRight"><div class="shopPrice"><span id="cost6">50K</span>🪙</div></div>
+            </button>
+            <button id="upgrade7" class="shopItem">
+                <img src="../images/factory.webp" class="shopIcon">
+                <div class="shopCenter"><div class="shopName">Burger Space</div><div class="shopBonus">+5000/сек</div><div class="shopLevel">Ур. <span id="lvl7">0</span></div></div>
+                <div class="shopRight"><div class="shopPrice"><span id="cost7">500K</span>🪙</div></div>
+            </button>
+        </div>
+    </aside>
+</main>
+
+<footer id="bottomBar">
+    <button id="dailyBtn" class="bottomBtn"><img src="../images/gift.png" class="bottomIcon"></button>
+    <button id="adBtn" class="bottomBtn"><img src="../images/ad.png" class="bottomIcon"></button>
+    <button id="prestige" class="bottomBtn"><img src="../images/crown.png" class="bottomIcon"></button>
+    <button id="achievements" class="bottomBtn"><img src="../images/trophy.png" class="bottomIcon"></button>
+    <button id="save" class="bottomBtn"><img src="../images/save.png" class="bottomIcon"></button>
+</footer>
+
+<div id="modal" class="modal hidden">
+    <div class="modalWindow">
+        <div id="modalTitle" class="modalTitle"></div>
+        <div id="modalText" class="modalText"></div>
+        <button id="modalClose" class="modalBtn">OK</button>
+    </div>
+</div>
+
+<div id="achievementOverlay" class="hidden"></div>
+<div id="achievementWindow" class="hidden">
+    <div class="achievementHeader">🏆 Достижения</div>
+    <div id="achievementList"></div>
+    <button id="closeAchievements">Закрыть</button>
+</div>
+
+<div id="achievementPopup">
+    <div class="popupIcon">🏆</div>
+    <div class="popupInfo"><div id="popupTitle"></div><div id="popupReward"></div></div>
+</div>
+
+<div id="settingsWindow" class="hidden">
+    <div class="settingsHeader">⚙ Настройки</div>
+    <button id="musicBtn" class="settingsItem">🔊 Музыка: ВКЛ</button>
+    <button id="soundBtn" class="settingsItem">🔔 Звуки: ВКЛ</button>
+
+    <div class="lang-selector">
+        <span class="lang-label">Язык / Language</span>
+        <div class="lang-btns">
+            <button class="lang-btn" data-lang="ru">🇷🇺 RU</button>
+            <button class="lang-btn" data-lang="en">🇬🇧 EN</button>
+            <button class="lang-btn" data-lang="tr">🇹🇷 TR</button>
+        </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:14px">
+    <input id="secretCode" class="secret-input" placeholder="Секретный код..." autocomplete="off" style="flex:1;margin-bottom:0">
+    <button id="secretBtn" class="secret-apply">OK</button>
+</div>     
+
+    <button id="resetBtn" class="settingsItem danger">🗑 Сбросить прогресс</button>
+    <button id="closeSettings" class="settingsClose">Закрыть</button>
+</div>
+
+<div id="resetModal" class="modal hidden">
+    <div class="modalWindow">
+        <div class="modalTitle">⚠️ Удалить прогресс?</div>
+        <div class="modalText">Весь прогресс будет удалён безвозвратно!</div>
+        <div style="display:flex;gap:12px">
+            <button id="resetNo" class="modalBtn" style="background:#666;flex:1">Отмена</button>
+            <button id="resetYes" class="modalBtn" style="background:#dc2626;flex:1">Удалить</button>
+        </div>
+    </div>
+</div>   
+
+<div id="skinsOverlay" class="hidden"></div>
+<div id="skinsWindow" class="hidden">
+    <div class="skinsHeader">🎨 СКИНЫ БУРГЕРА</div>
+    <div id="skinsList"></div>
+    <button id="closeSkins">Закрыть</button>
+</div>
+
+<div id="tasksOverlay" class="hidden"></div>
+<div id="tasksWindow" class="hidden">
+    <div class="tasksHeader">📋 Дневные задания</div>
+    <div id="tasksList"></div>
+    <button id="closeTasks">Закрыть</button>
+</div>
+
+<div id="miniGame" class="hidden">
+    <div class="miniGameHeader">🍔 Поймай бургер! <span id="miniTimer">10</span></div>
+    <div id="miniArea"></div>
+    <div class="miniScore">Поймано: <span id="miniCaught">0</span></div>
+</div>
+
+<script src="/sdk.js"></script>
+<script src="game.js"></script>
+</body>
+</html>   
